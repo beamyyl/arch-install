@@ -136,7 +136,15 @@ NEW_HOSTNAME="${NEW_HOSTNAME}"
 GRUB_DISK="${GRUB_DISK}"
 
 hwclock --systohc
+if ! grep -q '^\[multilib\]\$' /etc/pacman.conf; then
+    cat >> /etc/pacman.conf <<'MULTILIB_EOF'
+
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+MULTILIB_EOF
+
 pacman -Sy --noconfirm
+sed -i 's/^\s*#\?\s*ParallelDownloads.*/ParallelDownloads = 15\nILoveCandy\nColor/' /etc/pacman.conf
 
 echo "\${NEW_HOSTNAME}" > /etc/hostname
 cat > /etc/hosts <<EOF
