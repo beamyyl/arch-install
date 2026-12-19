@@ -142,6 +142,7 @@ if ! grep -q '^\[multilib\]\$' /etc/pacman.conf; then
 [multilib]
 Include = /etc/pacman.d/mirrorlist
 MULTILIB_EOF
+fi
 
 pacman -Sy --noconfirm
 sed -i 's/^\s*#\?\s*ParallelDownloads.*/ParallelDownloads = 15\nILoveCandy\nColor/' /etc/pacman.conf
